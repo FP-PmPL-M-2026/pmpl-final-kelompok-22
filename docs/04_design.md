@@ -64,3 +64,24 @@ Activities are saved in `activities.json` and loaded automatically when the app 
 | `show_matrix()` | Group, rank, and display the Eisenhower Matrix or show `"No activities to rank. Add an activity first"` when empty | R3, R4, R5, R6 |
 | `edit_activity()` | Validate activity number, update activity details, re-check conflicts, and save | R1, R6, R7, R8 |
 | `delete_activity()` | Validate activity number, confirm `yes/no`, and remove the activity from `activities.json` | R7, R8 |
+
+## CLI Behavior & Matrix Output Notes
+
+- **Editing (`edit <n>`):** Shows current field values in brackets (`[value]`). Pressing `Enter` keeps the existing value. Invalid non-numeric input prints `Please enter a valid activity number`, and out-of-range numbers print `Activity not found`. Saving prints `Activity <n> updated`.
+- **Deleting (`delete <n>`):** Displays the target activity details before asking `Are you sure you want to delete this activity? (yes/no): `. Confirming prints `Activity <n> deleted`; cancelling prints `Deletion cancelled.`.
+- **Deadline & Time Conflicts:** Same-day activities conflict if event time ranges overlap or if either activity is a `deadline`.
+
+Example `matrix` output:
+
+```text
+=== EISENHOWER MATRIX ===
++----------------------------------------------------------+----------------------------------------------------------+
+| DO (Important + Urgent)                                  | DECIDE (Important + Not Urgent)                          |
++==========================================================+==========================================================+
+| 1. [Course] Praktikum SBD (2026-12-16 10:00-12:00)       | (empty)                                                  |
+| [CONFLICT]                                               |                                                          |
++----------------------------------------------------------+----------------------------------------------------------+
+| DELEGATE (Not Imp + Urgent)                              | DELETE (Not Imp + Not Urgent / Busy Personal)            |
++==========================================================+==========================================================+
+| (empty)                                                  | (empty)                                                  |
++----------------------------------------------------------+----------------------------------------------------------+
