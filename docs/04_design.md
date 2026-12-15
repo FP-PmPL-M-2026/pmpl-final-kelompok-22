@@ -41,6 +41,7 @@ Activities are saved in `activities.json` and loaded automatically when the app 
 
 - **Allowed categories (R1, R5):** Assignment, Course, Spiritual, Institute, Faculty, Department, Personal (priority order: Assignment &gt; Course &gt; Spiritual &gt; Institute &gt; Faculty &gt; Department &gt; Personal).<br>
 - **Urgency calculation (R3):** Calculated relative to current date and time (&lt;= 72 hours = Urgent, &gt; 72 hours = Not Urgent).<br>
+- Activities whose start time has already passed are treated as `Urgent`.
 - **Quadrant classification (R4):**<br>
   &nbsp;&nbsp;- Important + Urgent -&gt; DO<br>
   &nbsp;&nbsp;- Important + Not Urgent -&gt; DECIDE<br>
