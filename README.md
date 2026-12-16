@@ -14,10 +14,16 @@ Matrixcal is a command-line activity prioritization tool for university students
 
 ```text
 .
+├── docs/
+│   ├── 03_use_case/
+│   │   ├── use_case_diagram.png
+│   │   └── use_cases.md
+│   ├── 01_plan.md
+│   ├── 02_requirements.md
+│   ├── 04_design.md
+│   └── 05_testing.md
 ├── src/
 │   └── matrixcal.py
-├── docs/
-│   └── 05_testing.md
 ├── activities.json
 └── README.md
 ```
