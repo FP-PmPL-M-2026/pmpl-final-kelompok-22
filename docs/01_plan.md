@@ -1,10 +1,10 @@
 # Project Plan: Matrixcal
 
 ## Problem and Users
-Masalah menumpuknya dan bentroknya jadwal di perkuliahan untuk kegiatan institut, fakultas, departemen, maupun pribadi dan spiritualisme. Users adalah mahasiswa yang memiliki banyak jadwal bertabrakan dan ingin mengurutkan prioritas berdasarkan Eisenhower Matrix (Do, Decide, Delegate, Delete). 
+Accumulating and overlapping university schedules across institute, faculty, department, personal, and spiritual activities. Users are students dealing with many clashing schedules who want to prioritize tasks using the Eisenhower Matrix (Do, Decide, Delegate, Delete).
 
 ## SDLC Method
-Waterfall. Kami memilih metode Waterfall karena kebutuhan fitur, requirements, dan use case sudah terdefinisi cukup jelas sejak awal, sehingga pengembangan dapat berjalan berurutan tanpa perlu banyak bongkar-pasang atau mengganti fitur di tengah jalan.
+Waterfall. We chose the Waterfall method because the feature requirements, specifications, and use cases were clearly defined upfront, allowing development to proceed sequentially without heavy rework or scope changes mid-way.
 
 ## Members and Tasks
 | Member | Tasks |
@@ -15,9 +15,9 @@ Waterfall. Kami memilih metode Waterfall karena kebutuhan fitur, requirements, d
 ## Schedule
 | Date | Step | Output |
 | --- | --- | --- |
-| 9 Des 2026 | Planning | `docs/01_plan.md` |
-| 11–12 Des 2026 | Requirements & Use Case | `docs/02_requirements.md`, `docs/03_use_case/` |
-| 12–13 Des 2026 | Designing | `docs/04_design.md` |
-| 13–15 Des 2026 | Code & README | `src/`, `README.md` |
-| 15 Des 2026 | Testing | `docs/05_testing.md` |
-| 16 Des 2026 | Presentation | `docs/slides.pdf` |
+| Dec 9, 2026 | Planning | `docs/01_plan.md` |
+| Dec 11–12, 2026 | Requirements & Use Case | `docs/02_requirements.md`, `docs/03_use_case/` |
+| Dec 12–13, 2026 | Designing | `docs/04_design.md` |
+| Dec 13–15, 2026 | Code & README | `src/`, `README.md` |
+| Dec 15, 2026 | Testing | `docs/05_testing.md` |
+| Dec 16, 2026 | Presentation | `docs/slides.pdf` |

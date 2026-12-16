@@ -1,12 +1,12 @@
 # Matrixcal — Testing Documentation (`05_testing.md`)
 
-Dokumen ini merangkum rencana dan hasil pengujian fungsional, aturan logika, persistensi data, serta penanganan input tidak valid pada aplikasi CLI **Matrixcal** (`src/matrixcal.py`).
+This document summarizes the test plan and execution results for functional behavior, classification rules, data persistence, and invalid input handling in the **Matrixcal** CLI application (`src/matrixcal.py`).
 
-## 1. Lingkup & Lingkungan Uji
-- **Target Aplikasi:** `src/matrixcal.py` (Python CLI)
-- **File Penyimpanan:** `activities.json`
-- **Referensi Kebutuhan & Use Case:** `R1`–`R8` dan `UC1`–`UC5`
-- **Data Uji Utama:**
+## 1. Scope & Test Environment
+- **Target Application:** `src/matrixcal.py` (Python CLI)
+- **Storage File:** `activities.json`
+- **Requirements & Use Case References:** `R1`–`R8` and `UC1`–`UC5`
+- **Primary Test Data:**
   1. `Praktikum Sistem Basis Data` | `Course` | `event` | `2026-12-16` | `10:00-12:00` | `Important: y`
   2. `Rapat UKM Esports ITS` | `Institute` | `event` | `2026-12-16` | `11:00-12:30` | `Important: n`
   3. `Evening Walk & Lulur` | `Personal` | `event` | `2026-12-16` | `18:00-19:00` | `Important: n`
@@ -14,26 +14,26 @@ Dokumen ini merangkum rencana dan hasil pengujian fungsional, aturan logika, per
   5. `Evaluasi Program Fakultas` | `Faculty` | `event` | `2026-12-22` | `09:00-11:00` | `Important: y`
   6. `Arsip Dokumen Himpunan` | `Department` | `deadline` | `2026-12-23` | `23:59-23:59` | `Important: n`
 
-## 2. Daftar Kasus Uji (`Test Cases`)
+## 2. Test Cases
 
-| Test ID | Req / UC | Skenario / Input Uji | Ekspektasi Hasil | Status | Catatan / Bukti |
+| Test ID | Req / UC | Test Scenario / Input | Expected Result | Status | Notes / Evidence |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `TC-01` | `R8`, `UC2` | Jalankan program saat `activities.json` belum ada atau kosong `[]`, lalu ketik `list` | Aplikasi tidak error; `list` menampilkan `No activities found` | PASS | Saat activities.json belum ada / kosong [], perintah list berjalan tanpa error dan menampilkan No activities found |
-| `TC-02` | `R3`–`R6`, `UC3` | Jalankan `matrix` saat daftar aktivitas kosong | Menampilkan `No activities to rank. Add an activity first` | PASS | Saat daftar aktivitas kosong, perintah matrix menampilkan No activities to rank. Add an activity first. |
-| `TC-03` | `R1`, `R8`, `UC1` | Ketik `add` lalu isi data event valid (`Praktikum Sistem Basis Data`, `Course`, `event`, `2026-12-16`, `10:00`, `12:00`, `y`) | Aktivitas ditambahkan, tersimpan ke `activities.json`, dan muncul pesan konfirmasi penambahan | PASS | Aktivitas Praktikum Sistem Basis Data (2026-12-16, 10:00-12:00, Important: y) berhasil ditambahkan, muncul konfirmasi penambahan, dan tersimpan di activities.json. |
-| `TC-04` | `R1`, `R8`, `UC1` | Ketik `add` untuk `deadline` (`Submit FP Draft`, `Assignment`, `deadline`, `2026-12-17`, `y`) | Waktu otomatis diset `23:59` dan tersimpan ke `activities.json` | PASS | Aktivitas Submit FP Draft bertipe deadline (2026-12-17, Important: y) otomatis diset ke 23:59 dan tersimpan di activities.json. |
-| `TC-05` | `R1`, `R6`, `UC1` | Ketik `add` untuk `Rapat UKM Esports ITS` (`2026-12-16`, `11:00-12:30`, `n`) saat `Praktikum Sistem Basis Data` (`10:00-12:00`) sudah ada | Aktivitas tersimpan dan memunculkan peringatan `[CONFLICT]` di tanggal `2026-12-16` | PASS | Saat menambahkan Rapat UKM Esports ITS (2026-12-16, 11:00-12:30), muncul peringatan [CONFLICT] karena beririsan dengan Praktikum Sistem Basis Data di tanggal yang sama. |
-| `TC-06` | `R3`, `UC3` | Cek urgensi aktivitas `<= 72 jam` (atau lewat) vs `> 72 jam` saat `matrix` dijalankan | Item `<= 72 jam` masuk `Urgent`; item `> 72 jam` (seperti `2026-12-22` dan `2026-12-23`) masuk `Not Urgent` | PASS | Pada output matrix (pengujian 16 Des 2026), item <= 72 jam masuk Urgent, sedangkan Evaluasi Program Fakultas (2026-12-22) dan Arsip Dokumen Himpunan (2026-12-23) masuk Not Urgent (DECIDE & DELETE). |
-| `TC-07` | `R4`, `UC3` | Cek klasifikasi kuadran `DO`, `DECIDE`, `DELEGATE`, dan `DELETE` | `Imp+Urg` -> `DO`, `Imp+NotUrg` -> `DECIDE`, `NotImp+NotUrg` -> `DELETE`, dan `Personal` saat hari sibuk (`2026-12-16`) -> `DELETE` | PASS | Output matrix memetakan seluruh aktivitas sesuai aturan kuadran (DO, DECIDE, DELEGATE, DELETE), termasuk Evening Walk & Lulur (Personal) ke DELETE karena hari sibuk pada 2026-12-16. |
-| `TC-08` | `R5`, `UC3` | Cek urutan item di dalam kuadran yang sama | Terurut kronologis (`date`, `start`, `end`), lalu tie-breaker kategori (`Assignment` > `Course` > `Spiritual` > `Institute` > `Faculty` > `Department` > `Personal`) | PASS | Item di dalam kuadran yang sama tampil terurut kronologis (date, start, end) serta sesuai prioritas kategori (Assignment > Course > ... > Personal). |
-| `TC-09` | `R2`, `UC2` | Ketik `list` setelah beberapa data ditambahkan | Seluruh aktivitas tampil bernomor mulai dari `1` lengkap dengan kategori, judul, tanggal, waktu/deadline, dan status penting | PASS | Perintah list menampilkan seluruh aktivitas bernomor urut mulai dari 1 lengkap dengan kategori, judul, tanggal, jam/deadline, dan status penting. |
-| `TC-10` | `R1`, `R6`, `R7`, `R8`, `UC4` | Ketik `edit <n>`, tekan `Enter` pada field yang dipertahankan lalu ubah jam/status penting | Data terupdate di `activities.json`, konflik jadwal dicek ulang, dan muncul pesan `Activity <n> updated` | PASS | Perintah edit 2 mempertahankan nilai lama saat ditekan Enter, memperbarui jam/status item ke-2 di activities.json, mengecek ulang konflik, dan menampilkan Activity 2 updated. |
-| `TC-11` | `R7`, `R8`, `UC5` | Ketik `delete <n>`, lalu jawab `no` pada prompt konfirmasi | Detail item tampil, penghapusan dibatalkan (`Deletion cancelled.`), dan data di `activities.json` tetap utuh | PASS | Perintah delete 2 menampilkan detail item lalu membatalkan penghapusan saat diisi no (Deletion cancelled.), data di activities.json tetap utuh. |
-| `TC-12` | `R7`, `R8`, `UC5` | Ketik `delete <n>`, lalu jawab `yes` pada prompt konfirmasi | Item terhapus dari list dan `activities.json` terupdate, muncul pesan `Activity <n> deleted` | PASS | Perintah delete <n> dengan konfirmasi yes menghapus item dari daftar dan activities.json, serta menampilkan Activity <n> deleted. |
-| `TC-13` | `R8` | Ketik `exit` (atau tutup terminal), lalu buka ulang program dan jalankan `list` | Seluruh data terakhir tetap terbaca otomatis dari `activities.json` | PASS | Setelah keluar dengan exit dan menjalankan ulang aplikasi, perintah list tetap menampilkan seluruh data terakhir yang tersimpan di activities.json. |
-| `TC-14` | `R1`, `R7`, `UC1`, `UC4`, `UC5` | Uji input tidak valid: judul kosong, kategori/tipe/tanggal/jam salah, `end <= start`, nomor edit/delete huruf atau di luar range, serta konfirmasi delete selain `yes`/`no` | Aplikasi menolak input dengan pesan validasi yang jelas dan tidak crash | PASS | Input tidak valid pada add (judul kosong, kategori/tipe/tanggal/jam salah, end <= start, important bukan y/n), edit/delete (nomor huruf atau di luar range), serta konfirmasi delete selain yes/no ditolak dengan pesan validasi yang jelas dan aplikasi tidak crash. |
+| `TC-01` | `R8`, `UC2` | Run the app when `activities.json` does not exist or is empty `[]`, then type `list` | App runs without error; `list` prints `No activities found` | PASS | When `activities.json` is missing or empty `[]`, `list` runs without error and prints `No activities found`. |
+| `TC-02` | `R3`–`R6`, `UC3` | Run `matrix` when the activity list is empty | Prints `No activities to rank. Add an activity first` | PASS | When the activity list is empty, `matrix` prints `No activities to rank. Add an activity first`. |
+| `TC-03` | `R1`, `R8`, `UC1` | Type `add` and enter a valid event (`Praktikum Sistem Basis Data`, `Course`, `event`, `2026-12-16`, `10:00`, `12:00`, `y`) | Activity is added, saved to `activities.json`, and a confirmation message is printed | PASS | `Praktikum Sistem Basis Data` (`2026-12-16`, `10:00-12:00`, `Important: y`) was added, confirmed, and saved to `activities.json`. |
+| `TC-04` | `R1`, `R8`, `UC1` | Type `add` for a `deadline` (`Submit FP Draft`, `Assignment`, `deadline`, `2026-12-17`, `y`) | Time automatically defaults to `23:59` and is saved to `activities.json` | PASS | `Submit FP Draft` with type `deadline` (`2026-12-17`, `Important: y`) was automatically set to `23:59` and saved to `activities.json`. |
+| `TC-05` | `R1`, `R6`, `UC1` | Type `add` for `Rapat UKM Esports ITS` (`2026-12-16`, `11:00-12:30`, `n`) while `Praktikum Sistem Basis Data` (`10:00-12:00`) already exists | Activity is saved and a `[CONFLICT]` warning is printed for `2026-12-16` | PASS | Adding `Rapat UKM Esports ITS` (`2026-12-16`, `11:00-12:30`) printed a `[CONFLICT]` warning due to overlap with `Praktikum Sistem Basis Data` on the same date. |
+| `TC-06` | `R3`, `UC3` | Check urgency for activities `<= 72 hours` (or past) vs `> 72 hours` when running `matrix` | Items `<= 72 hours` are `Urgent`; items `> 72 hours` (such as `2026-12-22` and `2026-12-23`) are `Not Urgent` | PASS | In the `matrix` output (tested Dec 16, 2026), items within 72 hours were marked `Urgent`, while `Evaluasi Program Fakultas` (`2026-12-22`) and `Arsip Dokumen Himpunan` (`2026-12-23`) were `Not Urgent` (`DECIDE` & `DELETE`). |
+| `TC-07` | `R4`, `UC3` | Check quadrant classification for `DO`, `DECIDE`, `DELEGATE`, and `DELETE` | `Imp+Urg` -> `DO`, `Imp+NotUrg` -> `DECIDE`, `NotImp+NotUrg` -> `DELETE`, and `Personal` on a busy day (`2026-12-16`) -> `DELETE` | PASS | The `matrix` output classified all activities according to quadrant rules (`DO`, `DECIDE`, `DELEGATE`, `DELETE`), routing `Evening Walk & Lulur` (`Personal`) to `DELETE` due to a busy day on `2026-12-16`. |
+| `TC-08` | `R5`, `UC3` | Check item ordering within the same quadrant | Ordered chronologically (`date`, `start`, `end`), with category priority tie-breaker (`Assignment` > `Course` > `Spiritual` > `Institute` > `Faculty` > `Department` > `Personal`) | PASS | Items within each quadrant appeared in chronological order (`date`, `start`, `end`) and followed category priority (`Assignment` > `Course` > ... > `Personal`). |
+| `TC-09` | `R2`, `UC2` | Type `list` after adding multiple activities | All activities are listed numbered from `1` with category, title, date, time/deadline, and importance status | PASS | The `list` command printed all saved activities numbered starting from `1` with category, title, date, time/deadline, and importance status. |
+| `TC-10` | `R1`, `R6`, `R7`, `R8`, `UC4` | Type `edit <n>`, press `Enter` on unchanged fields, and update time/importance | Data is updated in `activities.json`, conflicts are re-checked, and `Activity <n> updated` is printed | PASS | Running `edit 2` kept existing values when `Enter` was pressed, updated item 2's time/importance in `activities.json`, re-checked conflicts, and printed `Activity 2 updated`. |
+| `TC-11` | `R7`, `R8`, `UC5` | Type `delete <n>`, then answer `no` at the confirmation prompt | Item details are shown, deletion is cancelled (`Deletion cancelled.`), and `activities.json` remains unchanged | PASS | Running `delete 2` displayed the item details and cancelled deletion when `no` was entered (`Deletion cancelled.`), leaving `activities.json` intact. |
+| `TC-12` | `R7`, `R8`, `UC5` | Type `delete <n>`, then answer `yes` at the confirmation prompt | Item is removed from the list and `activities.json` is updated, printing `Activity <n> deleted` | PASS | Running `delete <n>` with `yes` confirmation removed the item from the list and `activities.json`, and printed `Activity <n> deleted`. |
+| `TC-13` | `R8` | Type `exit` (or close the terminal), then reopen the app and run `list` | All latest saved data is automatically loaded from `activities.json` | PASS | After exiting with `exit` and restarting the application, `list` still displayed all latest saved data from `activities.json`. |
+| `TC-14` | `R1`, `R7`, `UC1`, `UC4`, `UC5` | Test invalid inputs: empty title, invalid category/type/date/time, `end <= start`, non-numeric or out-of-range index for `edit`/`delete`, and `delete` confirmation other than `yes`/`no` | App rejects invalid inputs with clear validation messages and does not crash | PASS | Invalid inputs on `add` (empty title, invalid category/type/date/time, `end <= start`, importance not `y`/`n`), `edit`/`delete` (non-numeric or out-of-range index), and `delete` confirmation other than `yes`/`no` were rejected with clear validation messages without crashing. |
 
-## 3. Ringkasan Hasil Pengujian
-- **Total Kasus Uji:** 14 (`TC-01` s.d. `TC-14`)
+## 3. Test Summary
+- **Total Test Cases:** 14 (`TC-01` to `TC-14`)
 - **Passed:** 14
-- **Failed / Perlu Perbaikan:** 0
+- **Failed / Needs Fix:** 0

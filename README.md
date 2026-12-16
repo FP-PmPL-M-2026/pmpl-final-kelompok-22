@@ -11,6 +11,8 @@ Matrixcal is a command-line activity prioritization tool for university students
 - Local JSON Persistence: Loads saved activities on startup and persists changes to activities.json.
 
 ## Project Structure
+
+```text
 .
 ├── src/
 │   └── matrixcal.py
@@ -18,6 +20,7 @@ Matrixcal is a command-line activity prioritization tool for university students
 │   └── 05_testing.md
 ├── activities.json
 └── README.md
+```
 
 ## Requirements & Setup
 - Python 3.10+ (tested on Python 3.15.3; uses Python standard library modules only).
@@ -45,4 +48,4 @@ python src/matrixcal.py
 
 ## Team
 - Kathleen Widjaja - 5053261015
-- Aqila irdina Yudi - 5053261029
+- Aqila Irdina Yudi - 5053261029
